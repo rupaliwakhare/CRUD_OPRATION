@@ -55,17 +55,26 @@ h1, h2 {
 }
 
 ul {
-  list-style-type: none;
+  width: 80%;
+  /* list-style-type: none; */
   padding: 0;
+  margin: auto;
 }
 
 li {
   background-color: #e9ecef;
   margin-bottom: 10px;
   padding: 15px;
+  padding-left: 40px;
   border-radius: 5px;
+  margin-left: 20px;
+  
 }
 
 li button {
+  font-size: 20px;
   margin-right: 10px;
+  margin-left: 30px;
+  padding: 10px 20px;
+  border-radius: 10px;
 }
