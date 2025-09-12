@@ -8,13 +8,12 @@ function App() {
   const [editUser, setEditUser] = useState(null);
 
   useEffect(() => {
-    const data = async () => {
+    const fetchUsers = async () => {
       const res = await fetch("http://localhost:3000/users");
-      const userdata = await res.json();
-      setUsers(userdata);
+      const data = await res.json();
+      setUsers(data);
     };
-   
-    data()
+    fetchUsers();
   }, []);
 
   const addUser = async (user) => {
@@ -23,49 +22,42 @@ function App() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(user),
     });
-
-    let newUser = await res.json();
+    const newUser = await res.json();
     setUsers([...users, newUser]);
   };
 
-  const updateedUser = async (updateUsers) => {
-    const res = await fetch(`http://localhost:3000/users/${updateedUsers.id}`, {
+  const updatedUser = async (user) => {
+    const res = await fetch(`http://localhost:3000/users/${user.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(updateUsers),
+      body: JSON.stringify(user),
     });
-
-
-    let updatenewUser = await res.json();
-    setUsers(users.map((u) => (u.id === updatenewUser.id ? updatenewUser : u)));
+    const updated = await res.json();
+    setUsers(users.map((u) => (u.id === updated.id ? updated : u)));
     setEditUser(null);
   };
 
   const deleteUser = async (id) => {
-   let res =  await fetch(`http://localhost:3000/users/${id}`, {
+    await fetch(`http://localhost:3000/users/${id}`, {
       method: "DELETE",
     });
-
     setUsers(users.filter((u) => u.id !== id));
   };
 
   return (
-    <>
+    <div className="App">
       <h1>CRUD OPERATION</h1>
-      <br /><br />
-      <UserForm 
-      addUser={addUser}
-       updateedUser={updateedUser}
+      <UserForm
+        addUser={addUser}
+        updatedUser={updatedUser}
         editUser={editUser}
-         />
-
-
+      />
       <UserList
         users={users}
         setEditUser={setEditUser}
         deleteUser={deleteUser}
       />
-    </>
+    </div>
   );
 }
 
